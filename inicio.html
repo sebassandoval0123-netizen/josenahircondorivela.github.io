@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Programa de Vitaminas y Minerales</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Programa de Vitaminas y Minerales</h1>
+    <p>Guía sobre funciones, fuentes alimentarias y requerimientos diarios.</p>
+  </header>
+
+  <main class="container">
+    <!-- 🔍 Buscador -->
+    <div class="controls">
+      <input id="q" placeholder="Buscar vitamina o mineral..." oninput="filterList()">
+    </div>
+
+    <!-- 📋 Sección Vitaminas y Minerales -->
+    <div class="grid">
+      <section class="card">
+        <h2>Vitaminas</h2>
+        <div id="vitamin-list">
+          <article class="item" data-keywords="A retina inmunidad zanahoria camote">
+            <div class="badge v">A</div>
+            <div class="meta">
+              <h3>Vitamina A</h3>
+              <p>Función: Visión nocturna e inmunidad. Fuentes: zanahoria, camote, hígado.</p>
+            </div>
+          </article>
+          <article class="item" data-keywords="C acido ascorbico antioxidante citricos">
+            <div class="badge v">C</div>
+            <div class="meta">
+              <h3>Vitamina C</h3>
+              <p>Función: Antioxidante y colágeno. Fuentes: cítricos, kiwi, pimientos.</p>
+            </div>
+          </article>
+          <article class="item" data-keywords="D sol calcio huesos">
+            <div class="badge v">D</div>
+            <div class="meta">
+              <h3>Vitamina D</h3>
+              <p>Función: Absorción de calcio y fósforo. Fuentes: sol, huevos, pescado azul.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Minerales</h2>
+        <div id="mineral-list">
+          <article class="item" data-keywords="Calcio huesos leche queso yogurt">
+            <div class="badge m">Ca</div>
+            <div class="meta">
+              <h3>Calcio (Ca)</h3>
+              <p>Función: Fortalece huesos y dientes. Fuentes: leche, queso, yogur.</p>
+            </div>
+          </article>
+          <article class="item" data-keywords="Hierro anemia carne roja legumbres">
+            <div class="badge m">Fe</div>
+            <div class="meta">
+              <h3>Hierro (Fe)</h3>
+              <p>Función: Transporte de oxígeno. Fuentes: carnes rojas, legumbres, espinacas.</p>
+            </div>
+          </article>
+          <article class="item" data-keywords="Zinc inmunidad crecimiento mariscos">
+            <div class="badge m">Zn</div>
+            <div class="meta">
+              <h3>Zinc (Zn)</h3>
+              <p>Función: Inmunidad, cicatrización y crecimiento. Fuentes: carne, mariscos, nueces.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- 🧠 Recomendaciones personalizadas -->
+    <section class="card recomendacion">
+      <h2>Recomendaciones Personalizadas</h2>
+      <form id="recomendador" onsubmit="mostrarRecomendaciones(event)">
+        <label>Edad:
+          <input type="number" id="edad" min="1" max="120" required>
+        </label>
+        <label>Sexo:
+          <select id="sexo">
+            <option value="femenino">Femenino</option>
+            <option value="masculino">Masculino</option>
+          </select>
+        </label>
+        <label>Nivel de actividad:
+          <select id="actividad">
+            <option value="bajo">Bajo</option>
+            <option value="moderado">Moderado</option>
+            <option value="alto">Alto</option>
+          </select>
+        </label>
+        <button type="submit">Ver recomendación</button>
+      </form>
+      <div id="resultado"></div>
+    </section>
+
+    <!-- 📊 Tabla de Requerimientos Nutricionales -->
+    <section class="card tabla-rda">
+      <h2>Requerimientos Nutricionales Diarios (Adultos Promedio)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Nutriente</th>
+            <th>Hombres</th>
+            <th>Mujeres</th>
+            <th>Unidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Vitamina A</td><td>900</td><td>700</td><td>µg</td></tr>
+          <tr><td>Vitamina C</td><td>90</td><td>75</td><td>mg</td></tr>
+          <tr><td>Vitamina D</td><td>15</td><td>15</td><td>µg</td></tr>
+          <tr><td>Calcio</td><td>1000</td><td>1000</td><td>mg</td></tr>
+          <tr><td>Hierro</td><td>8</td><td>18</td><td>mg</td></tr>
+          <tr><td>Zinc</td><td>11</td><td>8</td><td>mg</td></tr>
+        </tbody>
+      </table>
+      <p class="nota">* Valores basados en recomendaciones internacionales (OMS / FAO, adultos de 19–50 años).</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Programa de Vitaminas y Minerales | Nutrición y bienestar</p>
+  </footer>
+
+  <script>
+    // Filtrar lista de vitaminas/minerales
+    function filterList() {
+      const q = document.getElementById('q').value.toLowerCase().trim();
+      const items = document.querySelectorAll('.item');
+      items.forEach(it => {
+        const keywords = (it.dataset.keywords || '').toLowerCase();
+        const title = (it.querySelector('h3') || {textContent:''}).textContent.toLowerCase();
+        it.style.display = (!q || title.includes(q) || keywords.includes(q)) ? '' : 'none';
+      });
+    }
+
+    // Recomendaciones personalizadas
+    function mostrarRecomendaciones(event) {
+      event.preventDefault();
+      const edad = parseInt(document.getElementById('edad').value);
+      const sexo = document.getElementById('sexo').value;
+      const actividad = document.getElementById('actividad').value;
+      let texto = "";
+
+      if (edad < 18) {
+        texto = "🧒 Etapa de crecimiento: prioriza calcio, hierro, vitamina D y C.";
+      } else if (edad <= 40) {
+        texto = "💪 Adulto joven: enfócate en antioxidantes (vitamina C y E), magnesio y complejo B.";
+      } else if (edad <= 60) {
+        texto = "🧍‍♂️ Adulto medio: cuida la salud ósea (calcio y D) y cardiovascular (omega 3, magnesio).";
+      } else {
+        texto = "👴 Adulto mayor: prioriza calcio, vitamina D, B12 y hierro.";
+      }
+
+      if (sexo === "femenino") texto += " Mujeres: importante el hierro y ácido fólico.";
+      if (actividad === "alto") texto += " Nivel alto de actividad: aumenta consumo de magnesio, potasio y vitaminas del complejo B.";
+
+      document.getElementById('resultado').innerHTML = `<p class='resultado-texto'>${texto}</p>`;
+    }
+  </script>
+</body>
+</html>
+
